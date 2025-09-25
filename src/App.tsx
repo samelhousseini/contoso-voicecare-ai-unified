@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useKV } from '@github/spark/hooks';
 import { toast, Toaster } from 'sonner';
 import { CallControls } from '@/components/CallControls';
@@ -7,10 +7,13 @@ import { MessageBubble } from '@/components/MessageBubble';
 import { ChatComposer } from '@/components/ChatComposer';
 import { useRealtimeSession } from '@/hooks/use-realtime-session';
 import { ChatMessage, EscalationState } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import { Trash } from '@phosphor-icons/react';
 
 function App() {
   const [messages, setMessages] = useKV<ChatMessage[]>('chat-messages', []);
   const [escalationState, setEscalationState] = useState<EscalationState>({ status: 'available' });
+  const chatScrollRef = useRef<HTMLDivElement>(null);
 
   const handleMessage = useCallback((message: ChatMessage) => {
     setMessages(prev => [...(prev || []), message]);
@@ -28,6 +31,13 @@ function App() {
     onMessage: handleMessage,
     onStateChange: handleStateChange
   });
+
+  // Auto-scroll to bottom when new messages arrive
+  useEffect(() => {
+    if (chatScrollRef.current) {
+      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+    }
+  }, [messages]);
 
   const handleStartCall = async () => {
     try {
@@ -73,6 +83,11 @@ function App() {
     }, 3000);
   };
 
+  const handleClearChat = () => {
+    setMessages([]);
+    toast.info('Chat cleared');
+  };
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <CallControls
@@ -82,7 +97,7 @@ function App() {
         onToggleMute={toggleMute}
       />
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden" style={{ height: 'calc(100vh - 80px)' }}>
         {/* Left Panel - Suggestions */}
         <div className="w-1/2 border-r bg-muted/30">
           <div className="h-full overflow-y-auto p-4">
@@ -95,32 +110,49 @@ function App() {
 
         {/* Right Panel - Chat */}
         <div className="w-1/2 flex flex-col">
-          <div className="flex-1 bg-card border-l overflow-hidden">
-            <div className="flex flex-col h-full">
-              {/* Chat Messages */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 chat-scroll">
-                {(messages || []).length === 0 ? (
-                  <div className="flex items-center justify-center h-full text-muted-foreground">
-                    <div className="text-center">
-                      <h3 className="text-lg font-semibold mb-2">Welcome to Contoso VoiceCare</h3>
-                      <p className="text-sm">Start a call or click a suggestion to begin</p>
-                    </div>
-                  </div>
-                ) : (
-                  (messages || []).map((message) => (
-                    <MessageBubble key={message.id} message={message} />
-                  ))
-                )}
-              </div>
-
-              {/* Chat Composer */}
-              <ChatComposer
-                onSendMessage={handleSendMessage}
-                onEscalate={handleEscalate}
-                escalationState={escalationState}
-                disabled={!isConnected}
-              />
+          <div className="flex-1 bg-card border-l overflow-hidden flex flex-col">
+            {/* Chat Header with Clear Button */}
+            <div className="border-b p-3 flex items-center justify-between bg-card">
+              <h3 className="font-semibold text-sm">Chat</h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleClearChat}
+                disabled={(messages || []).length === 0}
+                className="h-8 px-2 text-xs"
+              >
+                <Trash size={14} className="mr-1" />
+                Clear
+              </Button>
             </div>
+
+            {/* Chat Messages */}
+            <div 
+              ref={chatScrollRef}
+              className="flex-1 overflow-y-auto p-4 space-y-4 chat-scroll"
+              style={{ maxHeight: 'calc(100vh - 220px)' }}
+            >
+              {(messages || []).length === 0 ? (
+                <div className="flex items-center justify-center h-full text-muted-foreground">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-2">Welcome to Contoso VoiceCare</h3>
+                    <p className="text-sm">Start a call or click a suggestion to begin</p>
+                  </div>
+                </div>
+              ) : (
+                (messages || []).map((message) => (
+                  <MessageBubble key={message.id} message={message} />
+                ))
+              )}
+            </div>
+
+            {/* Chat Composer */}
+            <ChatComposer
+              onSendMessage={handleSendMessage}
+              onEscalate={handleEscalate}
+              escalationState={escalationState}
+              disabled={!isConnected}
+            />
           </div>
         </div>
       </div>

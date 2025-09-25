@@ -1,9 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { SuggestionCard } from '@/lib/types';
 import { DEFAULT_SUGGESTION_CARDS, ADDITIONAL_CARDS } from '@/lib/constants';
-import { useState } from 'react';
 import * as PhosphorIcons from '@phosphor-icons/react';
 
 interface SuggestionCardsProps {
@@ -12,7 +10,7 @@ interface SuggestionCardsProps {
 }
 
 export function SuggestionCards({ onSuggestionClick, disabled = false }: SuggestionCardsProps) {
-  const [showAll, setShowAll] = useState(false);
+  const allCards = [...DEFAULT_SUGGESTION_CARDS, ...ADDITIONAL_CARDS];
 
   const handleCardClick = (card: SuggestionCard) => {
     if (disabled) return;
@@ -21,7 +19,7 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
 
   const renderIcon = (iconName: string) => {
     const IconComponent = (PhosphorIcons as any)[iconName];
-    return IconComponent ? <IconComponent size={16} weight="regular" /> : null;
+    return IconComponent ? <IconComponent size={14} weight="regular" /> : null;
   };
 
   const renderCard = (card: SuggestionCard) => (
@@ -32,7 +30,7 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
       }`}
       onClick={() => handleCardClick(card)}
     >
-      <CardContent className="p-3">
+      <CardContent className="p-2.5">
         <div className="flex items-start gap-2">
           <div className="text-primary/80 mt-0.5 flex-shrink-0">
             {renderIcon(card.icon)}
@@ -43,7 +41,7 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
             <Button 
               size="sm" 
               variant="secondary"
-              className="w-full text-xs h-6 px-2"
+              className="w-full text-xs h-5 px-2 py-0"
               disabled={disabled}
             >
               Try it
@@ -56,27 +54,12 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center">
         <h2 className="text-base font-semibold">Quick Help</h2>
-        <Dialog open={showAll} onOpenChange={setShowAll}>
-          <DialogTrigger asChild>
-            <Button variant="outline" size="sm" className="text-xs">
-              More Options
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>All Support Options</DialogTitle>
-            </DialogHeader>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-              {[...DEFAULT_SUGGESTION_CARDS, ...ADDITIONAL_CARDS].map(renderCard)}
-            </div>
-          </DialogContent>
-        </Dialog>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        {DEFAULT_SUGGESTION_CARDS.slice(0, 10).map(renderCard)}
+        {allCards.map(renderCard)}
       </div>
     </div>
   );

@@ -46,10 +46,19 @@
 - **Validation**: All tool flows complete successfully with appropriate responses
 
 ### Suggestion-Based Quick Actions
-- 10 primary suggestion cards covering common issues
-- Additional cards available via modal dialog
+- All 15 suggestion cards displayed in left panel
+- Cards map directly to tool functions with natural language prompts
+- Compact grid layout with clear titles, descriptions, and "Try it" buttons
+- **Validation**: Clicking cards injects correct prompts and triggers proper tool calls
 - Cards inject natural language prompts and focus interaction
 - **Validation**: Each suggestion triggers correct tool and provides expected results
+
+### Chat Interface with Auto-scroll
+- Fixed-height chat area that maintains consistent sizing
+- Auto-scroll to newest messages with smooth behavior
+- Clear chat functionality for fresh conversations
+- Persistent storage using useKV for session continuity
+- **Validation**: Messages stay visible, scroll works smoothly, clear button resets conversation
 
 ### Human Escalation System
 - Queue simulation with position tracking
