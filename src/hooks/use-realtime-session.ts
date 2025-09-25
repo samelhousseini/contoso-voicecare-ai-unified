@@ -87,6 +87,9 @@ export function useRealtimeSession({ onMessage, onStateChange }: UseRealtimeSess
       type: "session.update",
       session: {
         instructions: SYSTEM_PROMPT,
+        input_audio_transcription: {
+          model: "whisper-1"
+        }
       },
     };
 
