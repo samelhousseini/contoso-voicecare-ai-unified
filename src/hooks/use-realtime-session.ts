@@ -236,6 +236,16 @@ export function useRealtimeSession({ onMessage, onStateChange }: UseRealtimeSess
         }
       } else if (realtimeEvent.type === "response.output_audio_transcript.delta") {
         logMessage(`Transcript delta: ${realtimeEvent.delta}`);
+      } else if (realtimeEvent.type === "response.audio_transcript.done") {
+        // Handle completed AI audio transcript
+        if (realtimeEvent.transcript) {
+          onMessage({
+            id: crypto.randomUUID(),
+            role: 'assistant',
+            content: realtimeEvent.transcript,
+            timestamp: Date.now()
+          });
+        }
       } else if (realtimeEvent.type === "response.done") {
         await handleResponseDone(realtimeEvent, dataChannel);
       }
