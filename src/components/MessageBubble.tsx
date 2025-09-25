@@ -24,6 +24,17 @@ export function MessageBubble({ message, className }: MessageBubbleProps) {
   const isToolCall = message.role === 'tool_call';
   const isToolResult = message.role === 'tool_result';
   const isHuman = message.role === 'human_agent';
+  const isSystem = message.role === 'system';
+
+  if (isSystem) {
+    return (
+      <div className={cn("flex justify-center my-1", className)}>
+        <div className="bg-muted/50 border border-muted-foreground/20 rounded px-3 py-1 text-xs text-muted-foreground font-mono">
+          {message.content}
+        </div>
+      </div>
+    );
+  }
 
   if (isToolCall) {
     return (
@@ -47,7 +58,7 @@ export function MessageBubble({ message, className }: MessageBubbleProps) {
   }
 
   if (isToolResult) {
-    const hasError = message.toolResult?.error;
+    const hasError = message.content.includes('error');
     return (
       <div className={cn("flex justify-center my-2", className)}>
         <Card className={cn(
@@ -69,8 +80,8 @@ export function MessageBubble({ message, className }: MessageBubbleProps) {
                 {hasError ? 'Failed' : 'Success'}
               </Badge>
             </div>
-            <div className="mt-2 text-xs text-muted-foreground">
-              {hasError ? message.toolResult.error : 'Tool executed successfully'}
+            <div className="mt-2 text-xs text-muted-foreground font-mono max-h-32 overflow-y-auto">
+              <pre className="whitespace-pre-wrap">{message.content}</pre>
             </div>
           </CardContent>
         </Card>

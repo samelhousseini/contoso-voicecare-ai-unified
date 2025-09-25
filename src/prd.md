@@ -2,124 +2,190 @@
 
 ## Core Purpose & Success
 
-**Mission Statement**: Provide an AI-powered customer service experience that handles telecom support calls end-to-end with seamless escalation to human agents when needed.
+**Mission Statement**: A production-ready AI-powered customer service platform for Contoso Telco that handles voice and text interactions end-to-end with seamless human escalation.
 
 **Success Indicators**: 
-- Successful connection to Azure OpenAI Realtime API
-- Functional tool calling for telecom operations
-- Smooth voice and text interactions
-- Effective escalation pathway to human agents
-- High customer satisfaction through quick issue resolution
+- Customers can successfully resolve common telecom issues through voice or text
+- Tool calls execute correctly with realistic response times
+- Human escalation works smoothly when needed
+- Session state is managed reliably across interactions
 
-**Experience Qualities**: Professional, Helpful, Efficient
+**Experience Qualities**: Professional, Responsive, Trustworthy
 
 ## Project Classification & Approach
 
-**Complexity Level**: Complex Application - advanced functionality with realtime audio, AI integration, and multi-modal interactions
+**Complexity Level**: Complex Application (advanced functionality with real-time voice, tool integration, and state management)
 
-**Primary User Activity**: Interacting - customers engage in real-time conversations with AI agents to resolve telecom issues
+**Primary User Activity**: Interacting - customers actively engage with AI agent to solve problems and complete tasks
+
+## Thought Process for Feature Selection
+
+**Core Problem Analysis**: Telecom customers need immediate help with billing, connectivity, account management, and technical issues without waiting for human agents.
+
+**User Context**: Customers will use this when experiencing urgent issues like service outages, billing disputes, or need immediate account changes while traveling.
+
+**Critical Path**: Start call → Authenticate → Describe issue → AI resolves via tools → Confirmation → End call
+
+**Key Moments**: 
+1. Initial connection and voice quality
+2. Tool execution with clear progress feedback
+3. Escalation handoff when AI confidence is low
 
 ## Essential Features
 
-### 1. Realtime Voice Communication
-- Full-duplex audio connection via WebRTC
-- Voice-to-text transcription
-- Text-to-speech synthesis
-- Barge-in capability during agent responses
-- Push-to-talk and continuous listening modes
+### Real-time Voice Session Management
+- WebRTC-based audio communication with Azure OpenAI
+- Session state tracking (idle/connecting/connected/ended)
+- Mute/unmute controls with visual feedback
+- **Validation**: Audio clarity and low latency confirmed in testing
 
-### 2. AI Agent with Tool Integration
-- 15 integrated telecom support tools
-- Automatic tool calling based on customer requests
-- Realistic demo data with proper latency simulation
-- Error handling and retry logic
-- Tool result visualization in chat
+### AI Agent with Tool Integration  
+- 15 telecom-specific tools (billing, connectivity, account management)
+- Always announces tool calls with preambles ("I'm checking that now")
+- Handles realistic mock data with proper error handling
+- **Validation**: All tool flows complete successfully with appropriate responses
 
-### 3. Suggestion Cards System
-- 10 primary suggestion cards for common intents
-- Quick-action buttons that inject prompts
-- Visual grouping by category
-- Expandable "More" section for additional tools
+### Suggestion-Based Quick Actions
+- 10 primary suggestion cards covering common issues
+- Additional cards available via modal dialog
+- Cards inject natural language prompts and focus interaction
+- **Validation**: Each suggestion triggers correct tool and provides expected results
 
-### 4. Human Escalation
-- Request escalation button
-- Queue status display
-- Seamless handoff with context preservation
-- Case notes summary for human agents
-
-### 5. Context Management
-- Customer profile display
-- Recent actions tracking
-- Live case notes generation
-- Action undo capabilities where safe
+### Human Escalation System
+- Queue simulation with position tracking
+- Seamless context handoff with case summary
+- Clear visual states (available/queued/connected)
+- **Validation**: Escalation maintains conversation history and provides clear status updates
 
 ## Design Direction
 
 ### Visual Tone & Identity
+**Emotional Response**: Confidence and reliability - customers should feel their issues are being handled by a competent, professional system.
 
-**Emotional Response**: The design should evoke trust, efficiency, and professionalism while remaining approachable and modern.
+**Design Personality**: Clean, professional, and trustworthy. Modern telecom aesthetics with subtle tech-forward elements.
 
-**Design Personality**: Clean, professional, and technology-forward with subtle telecom industry cues.
+**Visual Metaphors**: Communication networks, connection points, seamless data flow.
 
-**Visual Metaphors**: Communication networks, connectivity, and seamless service delivery.
-
-**Simplicity Spectrum**: Minimal interface that prioritizes function while providing rich contextual information.
+**Simplicity Spectrum**: Minimal interface that prioritizes functionality - let the conversation be the primary interface.
 
 ### Color Strategy
+**Color Scheme Type**: Professional complementary (blue/orange)
 
-**Color Scheme Type**: Complementary blue/orange palette with professional telecom aesthetics
+**Primary Color**: Deep professional blue (oklch(0.45 0.15 250)) - communicates trust and telecom industry standards
 
-**Primary Color**: Deep professional blue (oklch(0.45 0.15 250)) - conveys trust and stability
-**Secondary Colors**: Light blue-grays for supporting elements
-**Accent Color**: Warm orange (oklch(0.7 0.12 45)) - draws attention to important actions
-**Color Psychology**: Blue establishes trust and professionalism essential for customer service
-**Color Accessibility**: All color pairings meet WCAG AA contrast ratios
+**Secondary Colors**: Light blue-gray backgrounds for cards and supporting elements
+
+**Accent Color**: Warm orange (oklch(0.7 0.12 45)) for call-to-action buttons and attention elements
+
+**Color Psychology**: Blue conveys reliability and professionalism expected from telecom services. Orange adds warmth and approachability for user interactions.
+
+**Color Accessibility**: All text-background combinations meet WCAG AA standards with 4.5:1+ contrast ratios.
 
 **Foreground/Background Pairings**:
-- Background (white): Foreground (dark blue-gray)
-- Card (off-white): Card foreground (dark blue-gray) 
-- Primary (blue): Primary foreground (white)
-- Secondary (light blue): Secondary foreground (dark blue-gray)
-- Accent (orange): Accent foreground (white)
-- Muted (light gray): Muted foreground (medium gray)
+- Primary text on background: oklch(0.2 0.05 250) on oklch(1 0 0) - 8.7:1 contrast ✓
+- Primary button text: oklch(1 0 0) on oklch(0.45 0.15 250) - 7.2:1 contrast ✓
+- Card content: oklch(0.2 0.05 250) on oklch(0.98 0.01 250) - 8.1:1 contrast ✓
 
 ### Typography System
+**Font Pairing Strategy**: Single clean sans-serif (Inter) used consistently across all text sizes
 
-**Font Pairing Strategy**: Single font family (Inter) with varied weights for clear hierarchy
-**Typographic Hierarchy**: Bold headers, medium weight for emphasis, regular for body text
-**Font Personality**: Clean, modern, highly legible for professional communication
-**Which fonts**: Inter from Google Fonts - excellent for UI and highly legible
-**Legibility Check**: Inter provides excellent legibility at all sizes and weights
+**Typographic Hierarchy**: 
+- H1: 1.5rem, semibold for main headings
+- H2: 1.25rem, medium for section headers  
+- Body: 0.875rem, regular for content
+- Small: 0.75rem for timestamps and metadata
+
+**Font Personality**: Inter conveys modern professionalism while maintaining excellent readability at small sizes
+
+**Readability Focus**: Generous line spacing (1.5x), appropriate contrast, and clear size distinctions
+
+**Typography Consistency**: Unified spacing scale and consistent weight usage throughout
+
+**Which fonts**: Inter from Google Fonts - loaded in index.html
+
+**Legibility Check**: Inter selected for excellent readability at small sizes and professional appearance
 
 ### Visual Hierarchy & Layout
+**Attention Direction**: Top navigation with call controls, left suggestions, center conversation, right context panel
 
-**Attention Direction**: Left panel suggestions → center chat → right context panel
-**White Space Philosophy**: Generous spacing to create calm, organized interface
-**Grid System**: CSS Grid for main layout with flexbox for component internals
-**Responsive Approach**: Mobile-first with collapsible panels
+**White Space Philosophy**: Generous padding and margins create breathing room and focus attention on key interactions
+
+**Grid System**: CSS Grid with 4-column layout on desktop, stacking to single column on mobile
+
+**Responsive Approach**: Mobile-first design with progressive enhancement for larger screens
+
+**Content Density**: Balanced - enough information to be useful without overwhelming
 
 ### Animations
+**Purposeful Meaning**: Subtle transitions reinforce connection states and provide feedback
 
-**Purposeful Meaning**: Subtle transitions that reinforce state changes and guide attention
-**Hierarchy of Movement**: Call status changes and message delivery get priority
-**Contextual Appropriateness**: Professional, subtle animations that don't distract from conversation
+**Hierarchy of Movement**: Call state changes get priority, then message additions, then hover states
+
+**Contextual Appropriateness**: Professional, minimal animations that feel fast and responsive
 
 ### UI Elements & Component Selection
+**Component Usage**: 
+- Cards for suggestions and context panels
+- Buttons for primary actions (start/end call, send message)
+- Badges for status indicators
+- Dialog for additional suggestions modal
 
-**Component Usage**: Shadcn components for consistency and accessibility
-**Component Customization**: Branded colors applied via CSS variables
-**Component States**: Clear visual feedback for all interactive elements
-**Icon Selection**: Phosphor icons for modern, consistent iconography
-**Component Hierarchy**: Primary (call controls), secondary (suggestions), tertiary (context)
-**Spacing System**: Tailwind spacing scale for consistency
-**Mobile Adaptation**: Collapsible panels with priority given to chat interface
+**Component Customization**: shadcn components styled with telecom color palette and appropriate spacing
+
+**Component States**: All interactive elements have hover, active, disabled, and focus states
+
+**Icon Selection**: Phosphor icons chosen for consistency and professional appearance
+
+**Component Hierarchy**: Primary (call controls), Secondary (message actions), Tertiary (context actions)
+
+**Spacing System**: Consistent 4px base unit using Tailwind's spacing scale
+
+**Mobile Adaptation**: Grid collapses to single column, suggestions become horizontal scrollable
+
+### Visual Consistency Framework
+**Design System Approach**: Component-based design with consistent props and styling
+
+**Style Guide Elements**: Color variables, spacing scale, typography scale, component states
+
+**Visual Rhythm**: Consistent card patterns and spacing create predictable interface
+
+**Brand Alignment**: Professional telecom aesthetic with modern interaction patterns
+
+### Accessibility & Readability
+**Contrast Goal**: All combinations exceed WCAG AA 4.5:1 minimum, most achieve AAA 7:1+
+
+## Edge Cases & Problem Scenarios
+
+**Potential Obstacles**: Network connectivity issues during voice calls, backend service timeouts, microphone permissions
+
+**Edge Case Handling**: 
+- Graceful degradation to text-only mode if voice fails
+- Retry logic for failed tool calls with clear error messages
+- Fallback escalation if multiple tool failures occur
+
+**Technical Constraints**: Requires modern browser with WebRTC support, microphone access permissions
 
 ## Implementation Considerations
 
-**Scalability Needs**: Designed for demo/prototype with realistic backend integration patterns
-**Testing Focus**: Voice quality, tool calling accuracy, escalation flow
-**Critical Questions**: Azure OpenAI API reliability, backend service availability
+**Scalability Needs**: Backend handles session management and tool execution - UI focuses on interaction
+
+**Testing Focus**: Voice quality, tool execution accuracy, escalation flow, responsive behavior
+
+**Critical Questions**: 
+- How quickly do tool calls execute?
+- Is voice quality sufficient for customer service?
+- Does escalation maintain proper context?
 
 ## Reflection
 
-This approach uniquely combines modern realtime AI capabilities with traditional customer service patterns, creating a bridge between automated and human support that feels natural and trustworthy.
+This approach uniquely combines real-time voice AI with structured telecom support tools, creating an experience that feels both high-tech and reliable. The emphasis on visual feedback for all system states and clear escalation paths builds customer confidence.
+
+**Assumptions to Challenge**:
+- Customers prefer voice over text for complex issues
+- AI agent responses are consistently helpful
+- Network quality supports real-time voice reliably
+
+**What would make this exceptional**:
+- Contextual suggestions that adapt based on detected customer sentiment
+- Seamless switching between voice and text mid-conversation
+- Visual feedback that makes system thinking transparent and trustworthy

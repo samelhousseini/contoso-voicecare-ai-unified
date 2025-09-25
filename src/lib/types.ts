@@ -1,4 +1,4 @@
-export type MessageRole = 'user' | 'assistant' | 'tool_call' | 'tool_result' | 'human_agent';
+export type MessageRole = 'user' | 'assistant' | 'tool_call' | 'tool_result' | 'human_agent' | 'system';
 
 export interface ChatMessage {
   id: string;
@@ -22,9 +22,6 @@ export interface SuggestionCard {
 
 export interface SessionState {
   status: 'idle' | 'connecting' | 'connected' | 'ended';
-  dataChannel: RTCDataChannel | null;
-  peerConnection: RTCPeerConnection | null;
-  clientMedia: MediaStream | null;
   isMuted: boolean;
 }
 
