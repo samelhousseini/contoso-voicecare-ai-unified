@@ -89,7 +89,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="h-screen bg-background flex flex-col overflow-hidden">
       <CallControls
         sessionState={sessionState}
         onStartCall={handleStartCall}
@@ -100,7 +100,7 @@ function App() {
 
       <div className="flex-1 flex overflow-hidden min-h-0">
         {/* Left Panel - Suggestions (Fixed, Non-scrollable, Flexible) */}
-        <div className="flex-1 border-r bg-muted/30 min-w-0">
+        <div className="flex-1 border-r bg-muted/30 min-w-0 overflow-hidden">
           <div className="h-full p-4 flex flex-col min-h-0">
             <SuggestionCards
               onSuggestionClick={handleSuggestionClick}
@@ -110,7 +110,7 @@ function App() {
         </div>
 
         {/* Right Panel - Chat (Flexible) */}
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
           <div className="flex-1 bg-card border-l overflow-hidden flex flex-col min-h-0">
             {/* Chat Header with Clear Button */}
             <div className="border-b p-3 flex items-center justify-between bg-card flex-shrink-0">
