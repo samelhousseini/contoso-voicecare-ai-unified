@@ -81,9 +81,14 @@ export function useVoiceActivity(
     
     const isCurrentlySpeaking = smoothedLevelRef.current > threshold;
     
+    // Update audio level immediately
+    setState(prevState => ({
+      ...prevState,
+      audioLevel: normalizedLevel
+    }));
+    
+    // Handle speaking state changes with debouncing
     setState(prevState => {
-      let newIsSpeaking = prevState.isSpeaking;
-      
       if (isCurrentlySpeaking && !prevState.isSpeaking) {
         // Start speaking detection with delay
         if (speakingTimeoutRef.current) {
@@ -102,10 +107,7 @@ export function useVoiceActivity(
         }, minSilenceTime);
       }
       
-      return {
-        ...prevState,
-        audioLevel: normalizedLevel
-      };
+      return prevState;
     });
     
     animationFrameRef.current = requestAnimationFrame(analyzeAudio);
