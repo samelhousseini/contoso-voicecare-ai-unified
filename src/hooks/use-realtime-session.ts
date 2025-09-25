@@ -31,6 +31,8 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
     const data = await response.json();
     setCachedTools(data.tools ?? []);
     setToolChoice(data.tool_choice ?? 'auto');
+    
+    console.log(`Loaded ${(data.tools ?? []).length} tool definition(s)`);
   }, [cachedTools]);
 
   const requestSession = useCallback(async () => {
@@ -65,6 +67,9 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
       await ensureToolsLoaded();
       const session = await requestSession();
 
+      console.log("Ephemeral Key Received: ***");
+      console.log(`WebRTC Session Id = ${session.sessionId}`);
+
       const peerConnection = new RTCPeerConnection();
       
       // Create audio element for playback
@@ -95,6 +100,7 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
       };
 
       dataChannel.addEventListener('open', () => {
+        console.log('Data channel is open');
         const connectedState = { ...newState, status: 'connected' as const };
         setSessionState(connectedState);
         options.onStateChange?.(connectedState);
@@ -109,12 +115,14 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
       });
 
       dataChannel.addEventListener('close', () => {
+        console.log('Data channel is closed');
         const endedState = { ...newState, status: 'ended' as const };
         setSessionState(endedState);
         options.onStateChange?.(endedState);
       });
 
       // WebRTC negotiation
+      console.log(`Negotiating WebRTC connection for session ${session.sessionId}`);
       const offer = await peerConnection.createOffer();
       await peerConnection.setLocalDescription(offer);
 
@@ -174,6 +182,7 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
     
     setSessionState(endedState);
     options.onStateChange?.(endedState);
+    console.log("Session closed.");
   }, [sessionState, options]);
 
   const toggleMute = useCallback(() => {
@@ -189,7 +198,11 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
   const sendTextMessage = useCallback((text: string) => {
     const { dataChannel } = sessionState;
     if (!dataChannel || dataChannel.readyState !== 'open') {
-      throw new Error('Data channel is not ready');
+      throw new Error('Data channel is not ready. Start the session first.');
+    }
+
+    if (!text.trim()) {
+      throw new Error('Please enter a message before sending.');
     }
 
     const conversationEvent = {
@@ -207,7 +220,14 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
     };
 
     dataChannel.send(JSON.stringify(conversationEvent));
-    dataChannel.send(JSON.stringify({ type: 'response.create' }));
+    dataChannel.send(
+      JSON.stringify({
+        type: 'response.create',
+        // response: {
+        //     output_modalities: ["audio"], //["text", "audio"],
+        // },
+      })
+    );
 
     // Create user message
     const userMessage: ChatMessage = {
@@ -218,17 +238,26 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
     };
     
     options.onMessage?.(userMessage);
+    console.log(`Sent user text: ${text}`);
   }, [sessionState, options]);
 
   const handleRealtimeEvent = useCallback(async (event: any, dataChannel: RTCDataChannel) => {
-    if (event.type === 'response.output_text.delta') {
-      // Handle streaming text response
-      console.log('Text delta:', event.delta);
-    } else if (event.type === 'response.output_audio_transcript.delta') {
-      // Handle audio transcript
-      console.log('Transcript delta:', event.delta);
-    } else if (event.type === 'response.done') {
+    console.log(event); // Add logging like in working version
+
+    if (event.type === "session.error") {
+      console.log(`Error: ${event.error.message}`);
+    } else if (event.type === "session.end") {
+      console.log("Session ended.");
+    } else if (event.type === "response.output_text.delta") {
+      console.log(`Text delta: ${event.delta}`);
+    } else if (event.type === "response.output_text.done") {
+      console.log("Text response complete.");
+    } else if (event.type === "response.output_audio_transcript.delta") {
+      console.log(`Transcript delta: ${event.delta}`);
+    } else if (event.type === "response.done") {
       await handleResponseDone(event, dataChannel);
+    } else {
+      console.log(`Received server event: ${JSON.stringify(event)}`);
     }
   }, [options]);
 
@@ -258,6 +287,8 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
     const callId = functionCallItem.call_id;
     const functionName = functionCallItem.name;
     const argumentsPayload = functionCallItem.arguments ?? {};
+
+    console.log(`Model requested function: ${functionName}`);
 
     // Create tool call message
     const toolCallMessage: ChatMessage = {
@@ -302,6 +333,7 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
       options.onMessage?.(toolResultMessage);
 
       sendFunctionCallOutput(dataChannel, callId, result.output);
+      console.log(`Provided output for ${functionName}`);
     } catch (error: any) {
       console.error(`Function ${functionName} failed`, error);
       const errorPayload = { error: error.message };
@@ -317,6 +349,7 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
       options.onMessage?.(errorMessage);
 
       sendFunctionCallOutput(dataChannel, callId, errorPayload);
+      console.log(`Function ${functionName} failed: ${error.message}`);
     }
   }, [options]);
 
@@ -332,6 +365,7 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
 
     dataChannel.send(JSON.stringify(conversationEvent));
     dataChannel.send(JSON.stringify({ type: 'response.create' }));
+    console.log(`Sent function_call_output for call ${callId}`);
   }, []);
 
   const sendSessionUpdate = useCallback((dataChannel: RTCDataChannel, tools: any[], toolChoiceValue: string) => {
@@ -339,16 +373,17 @@ export function useRealtimeSession(options: UseRealtimeSessionOptions = {}) {
       type: 'session.update',
       session: {
         instructions: SYSTEM_PROMPT,
-        output_modalities: ['text', 'audio'],
+        // output_modalities: ['text', 'audio'], // Comment out to match working version
       },
     };
 
     if (Array.isArray(tools) && tools.length > 0) {
       sessionPayload.session.tools = tools;
-      sessionPayload.session.tool_choice = toolChoiceValue;
+      sessionPayload.session.tool_choice = toolChoiceValue ?? 'auto';
     }
 
     dataChannel.send(JSON.stringify(sessionPayload));
+    console.log(`Sent session.update: ${JSON.stringify(sessionPayload)}`);
   }, []);
 
   return {
