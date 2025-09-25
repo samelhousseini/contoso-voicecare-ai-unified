@@ -249,6 +249,16 @@ export function useRealtimeSession({ onMessage, onStateChange }: UseRealtimeSess
             timestamp: Date.now()
           });
         }
+      } else if (realtimeEvent.type === "conversation.item.input_audio_transcription.completed") {
+        // Handle user audio transcription
+        if (realtimeEvent.transcript) {
+          onMessage({
+            id: crypto.randomUUID(),
+            role: 'user',
+            content: realtimeEvent.transcript,
+            timestamp: Date.now()
+          });
+        }
       } else if (realtimeEvent.type === "response.done") {
         await handleResponseDone(realtimeEvent, dataChannel);
       }
