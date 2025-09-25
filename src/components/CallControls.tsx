@@ -63,16 +63,18 @@ export function CallControls({ sessionState, onStartCall, onEndCall, onToggleMut
               disabled={isConnecting}
               variant={isConnected ? "destructive" : "default"}
               size="lg"
-              className="gap-2"
+              className={`gap-2 px-6 py-3 text-base font-semibold ${
+                !isConnected && !isConnecting ? 'start-call-pulse' : ''
+              }`}
             >
               {isConnected ? (
                 <>
-                  <PhoneX size={20} />
+                  <PhoneX size={22} />
                   End Call
                 </>
               ) : (
                 <>
-                  <Phone size={20} />
+                  <Phone size={22} />
                   {isConnecting ? 'Connecting...' : 'Start Call'}
                 </>
               )}
