@@ -393,6 +393,11 @@ export function useRealtimeSession({ onMessage, onStateChange }: UseRealtimeSess
 
   const isConnected = sessionState.status === 'connected';
 
+  // Get current media stream for voice activity detection
+  const getCurrentMediaStream = useCallback((): MediaStream | null => {
+    return sessionRef.current.clientMedia;
+  }, []);
+
   return {
     sessionState,
     startSession,
@@ -400,5 +405,6 @@ export function useRealtimeSession({ onMessage, onStateChange }: UseRealtimeSess
     toggleMute,
     sendTextMessage,
     isConnected,
+    getCurrentMediaStream,
   };
 }

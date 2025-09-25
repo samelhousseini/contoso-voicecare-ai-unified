@@ -4,16 +4,43 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { EscalationState } from '@/lib/types';
 import { Microphone, PaperPlaneTilt, User, Clock } from '@phosphor-icons/react';
+import { VoiceActivityIndicator } from '@/components/VoiceActivityIndicator';
+import { SimpleVoiceIndicator } from '@/components/SimpleVoiceIndicator';
+import { useVoiceActivity } from '@/hooks/use-voice-activity';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface ChatComposerProps {
   onSendMessage: (message: string) => void;
   onEscalate: () => void;
   escalationState: EscalationState;
   disabled?: boolean;
+  getCurrentMediaStream: () => MediaStream | null;
+  isConnected: boolean;
+  isMuted: boolean;
 }
 
-export function ChatComposer({ onSendMessage, onEscalate, escalationState, disabled = false }: ChatComposerProps) {
+export function ChatComposer({ 
+  onSendMessage, 
+  onEscalate, 
+  escalationState, 
+  disabled = false, 
+  getCurrentMediaStream,
+  isConnected,
+  isMuted
+}: ChatComposerProps) {
   const [message, setMessage] = useState('');
+  const isMobile = useIsMobile();
+
+  const mediaStream = getCurrentMediaStream();
+  const voiceActivity = useVoiceActivity(
+    isConnected && !isMuted ? mediaStream : null,
+    {
+      threshold: 25,
+      smoothing: 0.7,
+      minSpeakingTime: 100,
+      minSilenceTime: 300
+    }
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,10 +99,23 @@ export function ChatComposer({ onSendMessage, onEscalate, escalationState, disab
               type="button"
               variant="ghost"
               size="sm"
-              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 p-0"
+              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 p-0 gap-1"
               disabled={disabled}
             >
               <Microphone size={16} />
+              {isMobile ? (
+                <SimpleVoiceIndicator
+                  isSpeaking={voiceActivity.isSpeaking}
+                  isActive={voiceActivity.isActive}
+                />
+              ) : (
+                <VoiceActivityIndicator
+                  isSpeaking={voiceActivity.isSpeaking}
+                  audioLevel={voiceActivity.audioLevel}
+                  isActive={voiceActivity.isActive}
+                  size="sm"
+                />
+              )}
             </Button>
           </div>
           
@@ -90,8 +130,16 @@ export function ChatComposer({ onSendMessage, onEscalate, escalationState, disab
         </form>
 
         <div className="flex justify-between items-center">
-          <div className="text-xs text-muted-foreground">
-            Press Enter to send • Click mic for voice input
+          <div className="flex items-center gap-2">
+            <div className="text-xs text-muted-foreground">
+              Press Enter to send • Click mic for voice input
+            </div>
+            {voiceActivity.isSpeaking && (
+              <Badge variant="outline" className="text-xs py-1 px-2 gap-1">
+                <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                Listening
+              </Badge>
+            )}
           </div>
           
           {getEscalationButton()}

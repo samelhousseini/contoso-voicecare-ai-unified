@@ -27,7 +27,7 @@ function App() {
     }
   }, []);
 
-  const { sessionState, startSession, endSession, toggleMute, sendTextMessage, isConnected } = useRealtimeSession({
+  const { sessionState, startSession, endSession, toggleMute, sendTextMessage, isConnected, getCurrentMediaStream } = useRealtimeSession({
     onMessage: handleMessage,
     onStateChange: handleStateChange
   });
@@ -95,6 +95,7 @@ function App() {
         onStartCall={handleStartCall}
         onEndCall={endSession}
         onToggleMute={toggleMute}
+        getCurrentMediaStream={getCurrentMediaStream}
       />
 
       <div className="flex-1 flex overflow-hidden" style={{ height: 'calc(100vh - 80px)' }}>
@@ -151,6 +152,9 @@ function App() {
               onEscalate={handleEscalate}
               escalationState={escalationState}
               disabled={!isConnected}
+              getCurrentMediaStream={getCurrentMediaStream}
+              isConnected={isConnected}
+              isMuted={sessionState.isMuted}
             />
           </div>
         </div>
