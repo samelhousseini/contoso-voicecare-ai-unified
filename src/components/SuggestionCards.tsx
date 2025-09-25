@@ -53,12 +53,12 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
   );
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 h-full flex flex-col">
       <div className="flex items-center">
         <h2 className="text-base font-semibold">Quick Help</h2>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-3 grid-rows-5 gap-2 flex-1">
         {allCards.map(renderCard)}
       </div>
     </div>

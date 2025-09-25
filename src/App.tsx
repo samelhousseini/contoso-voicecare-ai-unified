@@ -98,9 +98,9 @@ function App() {
       />
 
       <div className="flex-1 flex overflow-hidden" style={{ height: 'calc(100vh - 80px)' }}>
-        {/* Left Panel - Suggestions */}
+        {/* Left Panel - Suggestions (Fixed, Non-scrollable) */}
         <div className="w-1/2 border-r bg-muted/30">
-          <div className="h-full overflow-y-auto p-4">
+          <div className="h-full p-4">
             <SuggestionCards
               onSuggestionClick={handleSuggestionClick}
               disabled={!isConnected}
