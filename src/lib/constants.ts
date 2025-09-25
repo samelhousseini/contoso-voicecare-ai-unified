@@ -127,7 +127,7 @@ export const ADDITIONAL_CARDS: SuggestionCard[] = [
 ];
 
 export const CLIENT_CONFIG = {
-  backendBaseUrl: "http://localhost:8000/api",
+  backendBaseUrl: "https://ca-audio-backend-gxajhwpdgu6h4.kindcliff-10d999fa.swedencentral.azurecontainerapps.io/api",
   deployment: "gpt-realtime",
   voice: "verse",
 };
