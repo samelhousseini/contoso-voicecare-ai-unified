@@ -98,10 +98,10 @@ function App() {
         getCurrentMediaStream={getCurrentMediaStream}
       />
 
-      <div className="flex-1 flex overflow-hidden" style={{ height: 'calc(100vh - 80px)' }}>
-        {/* Left Panel - Suggestions (Fixed, Non-scrollable) */}
-        <div className="w-1/2 border-r bg-muted/30">
-          <div className="h-full p-4">
+      <div className="flex-1 flex overflow-hidden min-h-0">
+        {/* Left Panel - Suggestions (Fixed, Non-scrollable, Flexible) */}
+        <div className="flex-1 border-r bg-muted/30 min-w-0">
+          <div className="h-full p-4 flex flex-col min-h-0">
             <SuggestionCards
               onSuggestionClick={handleSuggestionClick}
               disabled={!isConnected}
@@ -109,11 +109,11 @@ function App() {
           </div>
         </div>
 
-        {/* Right Panel - Chat */}
-        <div className="w-1/2 flex flex-col">
-          <div className="flex-1 bg-card border-l overflow-hidden flex flex-col">
+        {/* Right Panel - Chat (Flexible) */}
+        <div className="flex-1 flex flex-col min-w-0">
+          <div className="flex-1 bg-card border-l overflow-hidden flex flex-col min-h-0">
             {/* Chat Header with Clear Button */}
-            <div className="border-b p-3 flex items-center justify-between bg-card">
+            <div className="border-b p-3 flex items-center justify-between bg-card flex-shrink-0">
               <h3 className="font-semibold text-sm">Chat</h3>
               <Button
                 variant="ghost"
@@ -130,7 +130,7 @@ function App() {
             {/* Chat Messages */}
             <div 
               ref={chatScrollRef}
-              className="flex-1 overflow-y-auto p-4 space-y-4 chat-scroll"
+              className="flex-1 overflow-y-auto p-4 space-y-4 chat-scroll min-h-0"
             >
               {(messages || []).length === 0 ? (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
@@ -147,15 +147,17 @@ function App() {
             </div>
 
             {/* Chat Composer */}
-            <ChatComposer
-              onSendMessage={handleSendMessage}
-              onEscalate={handleEscalate}
-              escalationState={escalationState}
-              disabled={!isConnected}
-              getCurrentMediaStream={getCurrentMediaStream}
-              isConnected={isConnected}
-              isMuted={sessionState.isMuted}
-            />
+            <div className="flex-shrink-0">
+              <ChatComposer
+                onSendMessage={handleSendMessage}
+                onEscalate={handleEscalate}
+                escalationState={escalationState}
+                disabled={!isConnected}
+                getCurrentMediaStream={getCurrentMediaStream}
+                isConnected={isConnected}
+                isMuted={sessionState.isMuted}
+              />
+            </div>
           </div>
         </div>
       </div>
