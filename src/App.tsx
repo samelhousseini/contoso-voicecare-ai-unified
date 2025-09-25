@@ -5,26 +5,16 @@ import { CallControls } from '@/components/CallControls';
 import { SuggestionCards } from '@/components/SuggestionCards';
 import { MessageBubble } from '@/components/MessageBubble';
 import { ChatComposer } from '@/components/ChatComposer';
-import { ContextPanel } from '@/components/ContextPanel';
 import { useRealtimeSession } from '@/hooks/use-realtime-session';
-import { ChatMessage, EscalationState, CustomerProfile, RecentAction } from '@/lib/types';
+import { ChatMessage, EscalationState } from '@/lib/types';
 
 function App() {
   const [messages, setMessages] = useKV<ChatMessage[]>('chat-messages', []);
   const [escalationState, setEscalationState] = useState<EscalationState>({ status: 'available' });
-  const [customerProfile, setCustomerProfile] = useState<CustomerProfile | undefined>();
-  const [recentActions, setRecentActions] = useKV<RecentAction[]>('recent-actions', []);
-  const [caseNotes, setCaseNotes] = useKV<string[]>('case-notes', []);
 
   const handleMessage = useCallback((message: ChatMessage) => {
     setMessages(prev => [...(prev || []), message]);
-    
-    // Auto-generate case notes for tool calls
-    if (message.role === 'tool_call') {
-      const note = `Called ${message.toolName} at ${new Date(message.timestamp).toLocaleTimeString()}`;
-      setCaseNotes(prev => [...(prev || []), note]);
-    }
-  }, [setMessages, setCaseNotes]);
+  }, [setMessages]);
 
   const handleStateChange = useCallback((state: any) => {
     if (state.status === 'connected') {
@@ -83,20 +73,8 @@ function App() {
     }, 3000);
   };
 
-  const handleCopyNotes = () => {
-    const notesText = (caseNotes || []).join('\n');
-    navigator.clipboard.writeText(notesText).then(() => {
-      toast.success('Case notes copied to clipboard');
-    });
-  };
-
-  const handleUndoAction = (actionId: string) => {
-    setRecentActions(prev => (prev || []).filter(action => action.id !== actionId));
-    toast.success('Action undone');
-  };
-
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <CallControls
         sessionState={sessionState}
         onStartCall={handleStartCall}
@@ -104,56 +82,45 @@ function App() {
         onToggleMute={toggleMute}
       />
 
-      <div className="container mx-auto px-4 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 min-h-[calc(100vh-200px)]">
-          {/* Left Panel - Suggestions */}
-          <div className="lg:col-span-1">
+      <div className="flex-1 flex overflow-hidden">
+        {/* Left Panel - Suggestions */}
+        <div className="w-1/2 border-r bg-muted/30">
+          <div className="h-full overflow-y-auto p-4">
             <SuggestionCards
               onSuggestionClick={handleSuggestionClick}
               disabled={!isConnected}
             />
           </div>
+        </div>
 
-          {/* Main Content - Chat */}
-          <div className="lg:col-span-2 flex flex-col">
-            <div className="flex-1 bg-card rounded-lg border overflow-hidden">
-              <div className="flex flex-col h-full">
-                {/* Chat Messages */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                  {(messages || []).length === 0 ? (
-                    <div className="flex items-center justify-center h-full text-muted-foreground">
-                      <div className="text-center">
-                        <h3 className="text-lg font-semibold mb-2">Welcome to Contoso VoiceCare</h3>
-                        <p className="text-sm">Start a call or click a suggestion to begin</p>
-                      </div>
+        {/* Right Panel - Chat */}
+        <div className="w-1/2 flex flex-col">
+          <div className="flex-1 bg-card border-l overflow-hidden">
+            <div className="flex flex-col h-full">
+              {/* Chat Messages */}
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 chat-scroll">
+                {(messages || []).length === 0 ? (
+                  <div className="flex items-center justify-center h-full text-muted-foreground">
+                    <div className="text-center">
+                      <h3 className="text-lg font-semibold mb-2">Welcome to Contoso VoiceCare</h3>
+                      <p className="text-sm">Start a call or click a suggestion to begin</p>
                     </div>
-                  ) : (
-                    (messages || []).map((message) => (
-                      <MessageBubble key={message.id} message={message} />
-                    ))
-                  )}
-                </div>
-
-                {/* Chat Composer */}
-                <ChatComposer
-                  onSendMessage={handleSendMessage}
-                  onEscalate={handleEscalate}
-                  escalationState={escalationState}
-                  disabled={!isConnected}
-                />
+                  </div>
+                ) : (
+                  (messages || []).map((message) => (
+                    <MessageBubble key={message.id} message={message} />
+                  ))
+                )}
               </div>
-            </div>
-          </div>
 
-          {/* Right Panel - Context */}
-          <div className="lg:col-span-1">
-            <ContextPanel
-              customerProfile={customerProfile}
-              recentActions={recentActions || []}
-              caseNotes={caseNotes || []}
-              onCopyNotes={handleCopyNotes}
-              onUndoAction={handleUndoAction}
-            />
+              {/* Chat Composer */}
+              <ChatComposer
+                onSendMessage={handleSendMessage}
+                onEscalate={handleEscalate}
+                escalationState={escalationState}
+                disabled={!isConnected}
+              />
+            </div>
           </div>
         </div>
       </div>

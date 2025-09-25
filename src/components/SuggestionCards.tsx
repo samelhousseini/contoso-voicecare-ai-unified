@@ -21,29 +21,29 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
 
   const renderIcon = (iconName: string) => {
     const IconComponent = (PhosphorIcons as any)[iconName];
-    return IconComponent ? <IconComponent size={24} /> : null;
+    return IconComponent ? <IconComponent size={16} weight="regular" /> : null;
   };
 
   const renderCard = (card: SuggestionCard) => (
     <Card 
       key={card.id} 
-      className={`cursor-pointer transition-all hover:shadow-md border-2 ${
-        disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-primary/20'
+      className={`cursor-pointer transition-all hover:shadow-sm border ${
+        disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-primary/30 hover:bg-accent/5'
       }`}
       onClick={() => handleCardClick(card)}
     >
-      <CardContent className="p-4">
-        <div className="flex items-start gap-3">
-          <div className="text-primary mt-1">
+      <CardContent className="p-3">
+        <div className="flex items-start gap-2">
+          <div className="text-primary/80 mt-0.5 flex-shrink-0">
             {renderIcon(card.icon)}
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-medium text-sm mb-1 truncate">{card.title}</h3>
-            <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{card.subtitle}</p>
+            <h3 className="font-medium text-xs mb-1 truncate leading-tight">{card.title}</h3>
+            <p className="text-xs text-muted-foreground mb-2 line-clamp-2 leading-tight">{card.subtitle}</p>
             <Button 
               size="sm" 
               variant="secondary"
-              className="w-full text-xs"
+              className="w-full text-xs h-6 px-2"
               disabled={disabled}
             >
               Try it
@@ -55,12 +55,12 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Quick Help</h2>
+        <h2 className="text-base font-semibold">Quick Help</h2>
         <Dialog open={showAll} onOpenChange={setShowAll}>
           <DialogTrigger asChild>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="text-xs">
               More Options
             </Button>
           </DialogTrigger>
@@ -75,8 +75,8 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
         </Dialog>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        {DEFAULT_SUGGESTION_CARDS.slice(0, 8).map(renderCard)}
+      <div className="grid grid-cols-2 gap-2">
+        {DEFAULT_SUGGESTION_CARDS.slice(0, 10).map(renderCard)}
       </div>
     </div>
   );

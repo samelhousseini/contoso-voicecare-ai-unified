@@ -35,14 +35,7 @@ export function useRealtimeSession({ onMessage, onStateChange }: UseRealtimeSess
 
   const logMessage = useCallback((message: string) => {
     console.log('[VoiceCare]', message);
-    // Also send as system message to UI
-    onMessage({
-      id: crypto.randomUUID(),
-      role: 'system',
-      content: message,
-      timestamp: Date.now()
-    });
-  }, [onMessage]);
+  }, []);
 
   const ensureToolsLoaded = useCallback(async () => {
     if (cachedTools !== null) {
