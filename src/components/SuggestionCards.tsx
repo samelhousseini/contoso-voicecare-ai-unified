@@ -24,17 +24,17 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
   const renderCard = (card: SuggestionCard) => (
     <Card 
       key={card.id} 
-      className={`cursor-pointer transition-all hover:shadow-sm border h-full flex flex-col ${
+      className={`cursor-pointer transition-all hover:shadow-sm border h-full flex flex-col @container ${
         disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-primary/30 hover:bg-accent/5'
       }`}
       onClick={() => handleCardClick(card)}
     >
-      <CardContent className="p-2 flex flex-col items-center justify-center h-full text-center">
+      <CardContent className="p-2 flex flex-col items-center justify-center h-full text-center adaptive-text">
         <div className="text-primary/80 mb-1.5">
           {renderIcon(card.icon)}
         </div>
-        <h3 className="font-medium text-xs mb-1 leading-tight text-wrap">{card.title}</h3>
-        <p className="text-xs text-muted-foreground leading-tight text-wrap">{card.subtitle}</p>
+        <h3 className="font-medium adaptive-title mb-1 leading-tight text-wrap max-w-[80%]">{card.title}</h3>
+        <p className="adaptive-subtitle text-muted-foreground leading-tight text-wrap max-w-[80%]">{card.subtitle}</p>
       </CardContent>
     </Card>
   );
