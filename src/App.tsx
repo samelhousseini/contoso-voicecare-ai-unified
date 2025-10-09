@@ -7,11 +7,13 @@ import { MessageBubble } from '@/components/MessageBubble';
 import { ChatComposer } from '@/components/ChatComposer';
 import { useRealtimeSession } from '@/hooks/use-realtime-session';
 import { ChatMessage, EscalationState } from '@/lib/types';
+import { IndustryType } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Trash } from '@phosphor-icons/react';
 
 function App() {
   const [messages, setMessages] = useKV<ChatMessage[]>('chat-messages', []);
+  const [selectedIndustry, setSelectedIndustry] = useKV<IndustryType>('selected-industry', 'telco');
   const [escalationState, setEscalationState] = useState<EscalationState>({ status: 'available' });
   const chatScrollRef = useRef<HTMLDivElement>(null);
 
@@ -105,6 +107,8 @@ function App() {
             <SuggestionCards
               onSuggestionClick={handleSuggestionClick}
               disabled={!isConnected}
+              selectedIndustry={selectedIndustry || 'telco'}
+              onIndustryChange={setSelectedIndustry}
             />
           </div>
         </div>
@@ -135,7 +139,7 @@ function App() {
               {(messages || []).length === 0 ? (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
                   <div className="text-center">
-                    <h3 className="text-lg font-semibold mb-2">Welcome to Contoso VoiceCare</h3>
+                    <h3 className="text-lg font-semibold mb-2">Welcome to VoiceCare</h3>
                     <p className="text-sm">Start a call or click a suggestion to begin</p>
                   </div>
                 </div>

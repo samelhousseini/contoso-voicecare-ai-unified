@@ -1,15 +1,23 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SuggestionCard } from '@/lib/types';
-import { DEFAULT_SUGGESTION_CARDS, ADDITIONAL_CARDS } from '@/lib/constants';
+import { INDUSTRY_OPTIONS, INDUSTRY_CARD_MAP, IndustryType } from '@/lib/constants';
 import * as PhosphorIcons from '@phosphor-icons/react';
 
 interface SuggestionCardsProps {
   onSuggestionClick: (prompt: string) => void;
   disabled?: boolean;
+  selectedIndustry: IndustryType;
+  onIndustryChange: (industry: IndustryType) => void;
 }
 
-export function SuggestionCards({ onSuggestionClick, disabled = false }: SuggestionCardsProps) {
-  const allCards = [...DEFAULT_SUGGESTION_CARDS, ...ADDITIONAL_CARDS];
+export function SuggestionCards({ 
+  onSuggestionClick, 
+  disabled = false, 
+  selectedIndustry,
+  onIndustryChange 
+}: SuggestionCardsProps) {
+  const currentCards = INDUSTRY_CARD_MAP[selectedIndustry];
 
   const handleCardClick = (card: SuggestionCard) => {
     if (disabled) return;
@@ -41,12 +49,24 @@ export function SuggestionCards({ onSuggestionClick, disabled = false }: Suggest
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex items-center mb-3">
+      <div className="flex items-center justify-between mb-3 flex-shrink-0">
         <h2 className="text-base font-semibold">Quick Help</h2>
+        <Select value={selectedIndustry} onValueChange={onIndustryChange}>
+          <SelectTrigger className="w-32 h-8 text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {INDUSTRY_OPTIONS.map((option) => (
+              <SelectItem key={option.value} value={option.value} className="text-xs">
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="grid grid-cols-3 grid-rows-5 gap-2 flex-1 min-h-0">
-        {allCards.map(renderCard)}
+        {currentCards.map(renderCard)}
       </div>
     </div>
   );

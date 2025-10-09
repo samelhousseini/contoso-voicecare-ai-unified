@@ -1,6 +1,15 @@
 import { SuggestionCard } from './types';
 
-export const DEFAULT_SUGGESTION_CARDS: SuggestionCard[] = [
+export type IndustryType = 'telco' | 'government' | 'fsi';
+
+export const INDUSTRY_OPTIONS = [
+  { value: 'telco' as const, label: 'Telco' },
+  { value: 'government' as const, label: 'Government' },
+  { value: 'fsi' as const, label: 'FSI' }
+];
+
+// Telco Cards
+export const TELCO_SUGGESTION_CARDS: SuggestionCard[] = [
   {
     id: 'billing-issue',
     title: 'My bill looks wrong',
@@ -80,10 +89,7 @@ export const DEFAULT_SUGGESTION_CARDS: SuggestionCard[] = [
     icon: 'XCircle',
     prompt: 'I want to cancel my service at end of cycle.',
     toolName: 'cancel_service'
-  }
-];
-
-export const ADDITIONAL_CARDS: SuggestionCard[] = [
+  },
   {
     id: 'general-info',
     title: 'Coverage & Promotions',
@@ -99,7 +105,7 @@ export const ADDITIONAL_CARDS: SuggestionCard[] = [
     icon: 'Plus',
     prompt: 'What features can I add to my plan?',
     toolName: 'manage_value_added'
-  },
+  },  
   {
     id: 'update-info',
     title: 'Update Account Info',
@@ -125,6 +131,263 @@ export const ADDITIONAL_CARDS: SuggestionCard[] = [
     toolName: 'report_lost_stolen'
   }
 ];
+
+// Government Cards
+export const GOVERNMENT_SUGGESTION_CARDS: SuggestionCard[] = [
+  {
+    id: 'renew-national-id',
+    title: 'Renew National ID',
+    subtitle: 'ID renewal or replacement',
+    icon: 'IdentificationCard',
+    prompt: 'I need to renew my national ID card.',
+    toolName: 'renew_national_id'
+  },
+  {
+    id: 'passport-request',
+    title: 'Passport Services',
+    subtitle: 'Issuance or renewal',
+    icon: 'BookOpen',
+    prompt: 'I need help with my passport application.',
+    toolName: 'process_passport_request'
+  },
+  {
+    id: 'residency-permit',
+    title: 'Residency Permit',
+    subtitle: 'Visa & permit services',
+    icon: 'MapPin',
+    prompt: 'I need to renew my residency permit.',
+    toolName: 'manage_residency_permit'
+  },
+  {
+    id: 'drivers-license',
+    title: 'Driver License',
+    subtitle: 'Applications & renewals',
+    icon: 'Car',
+    prompt: 'I need to renew my driver license.',
+    toolName: 'handle_drivers_license'
+  },
+  {
+    id: 'vehicle-registration',
+    title: 'Vehicle Registration',
+    subtitle: 'Registration renewals',
+    icon: 'FileText',
+    prompt: 'I need to renew my vehicle registration.',
+    toolName: 'manage_vehicle_registration'
+  },
+  {
+    id: 'traffic-fines',
+    title: 'Traffic Fines',
+    subtitle: 'Violations & payments',
+    icon: 'Warning',
+    prompt: 'I want to check my traffic fines.',
+    toolName: 'inquire_traffic_fines'
+  },
+  {
+    id: 'utility-account',
+    title: 'Utility Services',
+    subtitle: 'Electricity & water billing',
+    icon: 'Lightbulb',
+    prompt: 'I have a question about my electricity bill.',
+    toolName: 'manage_utility_account'
+  },
+  {
+    id: 'health-services',
+    title: 'Health Services',
+    subtitle: 'Health card & appointments',
+    icon: 'Heart',
+    prompt: 'I need to renew my health card.',
+    toolName: 'schedule_health_services'
+  },
+  {
+    id: 'official-documents',
+    title: 'Official Documents',
+    subtitle: 'Civil documents & attestations',
+    icon: 'Certificate',
+    prompt: 'I need a birth certificate.',
+    toolName: 'request_official_documents'
+  },
+  {
+    id: 'social-welfare',
+    title: 'Social Welfare',
+    subtitle: 'Benefits & pension programs',
+    icon: 'Users',
+    prompt: 'I have questions about my pension benefits.',
+    toolName: 'social_welfare_inquiry'
+  },
+  {
+    id: 'housing-services',
+    title: 'Housing Services',
+    subtitle: 'Housing & land applications',
+    icon: 'House',
+    prompt: 'I want to check my housing application status.',
+    toolName: 'housing_service_request'
+  },
+  {
+    id: 'employment-labor',
+    title: 'Employment & Labor',
+    subtitle: 'Work permits & complaints',
+    icon: 'Briefcase',
+    prompt: 'I need help with my work permit.',
+    toolName: 'employment_labor_support'
+  },
+  {
+    id: 'police-clearance',
+    title: 'Police Clearance',
+    subtitle: 'Good conduct certificates',
+    icon: 'Shield',
+    prompt: 'I need a police clearance certificate.',
+    toolName: 'issue_police_clearance'
+  },
+  {
+    id: 'report-incident',
+    title: 'Report Incident',
+    subtitle: 'File incident reports',
+    icon: 'WarningCircle',
+    prompt: 'I need to report an incident.',
+    toolName: 'report_incident'
+  },
+  {
+    id: 'public-feedback',
+    title: 'Public Feedback',
+    subtitle: 'Complaints & suggestions',
+    icon: 'ChatCircle',
+    prompt: 'I want to submit feedback about government services.',
+    toolName: 'submit_public_feedback'
+  }
+];
+
+// FSI Cards (Placeholders)
+export const FSI_SUGGESTION_CARDS: SuggestionCard[] = [
+  {
+    id: 'account-inquiry',
+    title: 'Account Inquiry',
+    subtitle: 'Balance & transaction history',
+    icon: 'CreditCard',
+    prompt: 'I need to check my account balance.',
+    toolName: 'account_inquiry'
+  },
+  {
+    id: 'loan-application',
+    title: 'Loan Application',
+    subtitle: 'Personal & business loans',
+    icon: 'Money',
+    prompt: 'I want to apply for a loan.',
+    toolName: 'loan_application'
+  },
+  {
+    id: 'credit-card',
+    title: 'Credit Card Services',
+    subtitle: 'Applications & management',
+    icon: 'CreditCard',
+    prompt: 'I need help with my credit card.',
+    toolName: 'credit_card_services'
+  },
+  {
+    id: 'investment-services',
+    title: 'Investment Services',
+    subtitle: 'Portfolio & advisory',
+    icon: 'TrendUp',
+    prompt: 'I want to discuss investment options.',
+    toolName: 'investment_services'
+  },
+  {
+    id: 'insurance-claims',
+    title: 'Insurance Claims',
+    subtitle: 'File & track claims',
+    icon: 'Shield',
+    prompt: 'I need to file an insurance claim.',
+    toolName: 'insurance_claims'
+  },
+  {
+    id: 'mortgage-services',
+    title: 'Mortgage Services',
+    subtitle: 'Home financing',
+    icon: 'House',
+    prompt: 'I want to apply for a mortgage.',
+    toolName: 'mortgage_services'
+  },
+  {
+    id: 'foreign-exchange',
+    title: 'Foreign Exchange',
+    subtitle: 'Currency exchange',
+    icon: 'ArrowsLeftRight',
+    prompt: 'I need to exchange currency.',
+    toolName: 'foreign_exchange'
+  },
+  {
+    id: 'business-banking',
+    title: 'Business Banking',
+    subtitle: 'Corporate accounts',
+    icon: 'Briefcase',
+    prompt: 'I need help with business banking.',
+    toolName: 'business_banking'
+  },
+  {
+    id: 'financial-planning',
+    title: 'Financial Planning',
+    subtitle: 'Retirement & savings',
+    icon: 'Calculator',
+    prompt: 'I want financial planning advice.',
+    toolName: 'financial_planning'
+  },
+  {
+    id: 'card-services',
+    title: 'Card Services',
+    subtitle: 'Block, replace, or activate',
+    icon: 'CreditCard',
+    prompt: 'I need to block my card.',
+    toolName: 'card_services'
+  },
+  {
+    id: 'trade-finance',
+    title: 'Trade Finance',
+    subtitle: 'Import & export financing',
+    icon: 'Globe',
+    prompt: 'I need trade financing services.',
+    toolName: 'trade_finance'
+  },
+  {
+    id: 'wealth-management',
+    title: 'Wealth Management',
+    subtitle: 'Private banking',
+    icon: 'Crown',
+    prompt: 'I want to discuss wealth management.',
+    toolName: 'wealth_management'
+  },
+  {
+    id: 'digital-banking',
+    title: 'Digital Banking',
+    subtitle: 'Online & mobile banking',
+    icon: 'DeviceMobile',
+    prompt: 'I need help with online banking.',
+    toolName: 'digital_banking'
+  },
+  {
+    id: 'fraud-report',
+    title: 'Report Fraud',
+    subtitle: 'Suspicious transactions',
+    icon: 'ShieldWarning',
+    prompt: 'I want to report suspicious activity.',
+    toolName: 'fraud_report'
+  },
+  {
+    id: 'account-closure',
+    title: 'Close Account',
+    subtitle: 'Account termination',
+    icon: 'XCircle',
+    prompt: 'I want to close my account.',
+    toolName: 'account_closure'
+  }
+];
+
+export const INDUSTRY_CARD_MAP = {
+  telco: TELCO_SUGGESTION_CARDS,
+  government: GOVERNMENT_SUGGESTION_CARDS,
+  fsi: FSI_SUGGESTION_CARDS
+};
+
+// Default to telco for backward compatibility
+export const DEFAULT_SUGGESTION_CARDS = TELCO_SUGGESTION_CARDS;
 
 export const CLIENT_CONFIG = {
   backendBaseUrl: "https://ca-audio-backend-gxajhwpdgu6h4.kindcliff-10d999fa.swedencentral.azurecontainerapps.io/api",
