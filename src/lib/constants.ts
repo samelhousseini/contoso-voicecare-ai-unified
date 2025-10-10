@@ -256,127 +256,127 @@ export const GOVERNMENT_SUGGESTION_CARDS: SuggestionCard[] = [
   }
 ];
 
-// FSI Cards (Placeholders)
+// FSI Cards
 export const FSI_SUGGESTION_CARDS: SuggestionCard[] = [
   {
-    id: 'account-inquiry',
-    title: 'Account Inquiry',
-    subtitle: 'Balance & transaction history',
-    icon: 'CreditCard',
-    prompt: 'I need to check my account balance.',
-    toolName: 'account_inquiry'
-  },
-  {
-    id: 'loan-application',
-    title: 'Loan Application',
-    subtitle: 'Personal & business loans',
-    icon: 'Money',
-    prompt: 'I want to apply for a loan.',
-    toolName: 'loan_application'
-  },
-  {
-    id: 'credit-card',
-    title: 'Credit Card Services',
-    subtitle: 'Applications & management',
-    icon: 'CreditCard',
-    prompt: 'I need help with my credit card.',
-    toolName: 'credit_card_services'
-  },
-  {
-    id: 'investment-services',
-    title: 'Investment Services',
-    subtitle: 'Portfolio & advisory',
-    icon: 'TrendUp',
-    prompt: 'I want to discuss investment options.',
-    toolName: 'investment_services'
-  },
-  {
-    id: 'insurance-claims',
-    title: 'Insurance Claims',
-    subtitle: 'File & track claims',
-    icon: 'Shield',
-    prompt: 'I need to file an insurance claim.',
-    toolName: 'insurance_claims'
-  },
-  {
-    id: 'mortgage-services',
-    title: 'Mortgage Services',
-    subtitle: 'Home financing',
-    icon: 'House',
-    prompt: 'I want to apply for a mortgage.',
-    toolName: 'mortgage_services'
-  },
-  {
-    id: 'foreign-exchange',
-    title: 'Foreign Exchange',
-    subtitle: 'Currency exchange',
-    icon: 'ArrowsLeftRight',
-    prompt: 'I need to exchange currency.',
-    toolName: 'foreign_exchange'
-  },
-  {
-    id: 'business-banking',
-    title: 'Business Banking',
-    subtitle: 'Corporate accounts',
-    icon: 'Briefcase',
-    prompt: 'I need help with business banking.',
-    toolName: 'business_banking'
-  },
-  {
-    id: 'financial-planning',
-    title: 'Financial Planning',
-    subtitle: 'Retirement & savings',
-    icon: 'Calculator',
-    prompt: 'I want financial planning advice.',
-    toolName: 'financial_planning'
-  },
-  {
-    id: 'card-services',
-    title: 'Card Services',
-    subtitle: 'Block, replace, or activate',
-    icon: 'CreditCard',
-    prompt: 'I need to block my card.',
-    toolName: 'card_services'
-  },
-  {
-    id: 'trade-finance',
-    title: 'Trade Finance',
-    subtitle: 'Import & export financing',
-    icon: 'Globe',
-    prompt: 'I need trade financing services.',
-    toolName: 'trade_finance'
-  },
-  {
-    id: 'wealth-management',
-    title: 'Wealth Management',
-    subtitle: 'Private banking',
-    icon: 'Crown',
-    prompt: 'I want to discuss wealth management.',
-    toolName: 'wealth_management'
-  },
-  {
-    id: 'digital-banking',
-    title: 'Digital Banking',
+    id: 'digital-access-issue',
+    title: 'Digital Access Help',
     subtitle: 'Online & mobile banking',
     icon: 'DeviceMobile',
-    prompt: 'I need help with online banking.',
-    toolName: 'digital_banking'
+    prompt: 'I cannot access my online banking account.',
+    toolName: 'handle_digital_access_issue'
   },
   {
-    id: 'fraud-report',
-    title: 'Report Fraud',
-    subtitle: 'Suspicious transactions',
+    id: 'account-activity',
+    title: 'Account Activity',
+    subtitle: 'Balance & transactions',
+    icon: 'List',
+    prompt: 'Please show my account balance and recent transactions.',
+    toolName: 'inquiry_account_activity'
+  },
+  {
+    id: 'fund-transfer',
+    title: 'Fund Transfers',
+    subtitle: 'Payments & transfers',
+    icon: 'ArrowsLeftRight',
+    prompt: 'I need help with a fund transfer.',
+    toolName: 'support_fund_transfer'
+  },
+  {
+    id: 'card-loss',
+    title: 'Lost Card',
+    subtitle: 'Block & replace card',
+    icon: 'CreditCard',
+    prompt: 'My card is lost and I need to block it.',
+    toolName: 'report_card_loss'
+  },
+  {
+    id: 'card-status-issue',
+    title: 'Card Issues',
+    subtitle: 'Declines & activation',
+    icon: 'Warning',
+    prompt: 'My card was declined at the merchant.',
+    toolName: 'resolve_card_status_issue'
+  },
+  {
+    id: 'fraud-alert',
+    title: 'Fraud Alert',
+    subtitle: 'Security & fraud',
     icon: 'ShieldWarning',
-    prompt: 'I want to report suspicious activity.',
-    toolName: 'fraud_report'
+    prompt: 'I received a fraud alert on my account.',
+    toolName: 'handle_fraud_alert'
   },
   {
-    id: 'account-closure',
-    title: 'Close Account',
-    subtitle: 'Account termination',
+    id: 'dispute-transaction',
+    title: 'Dispute Transaction',
+    subtitle: 'Chargebacks & disputes',
     icon: 'XCircle',
-    prompt: 'I want to close my account.',
-    toolName: 'account_closure'
+    prompt: 'I need to dispute a transaction on my statement.',
+    toolName: 'dispute_transaction'
+  },
+  {
+    id: 'fees-inquiry',
+    title: 'Service Fees',
+    subtitle: 'Fees & waivers',
+    icon: 'Receipt',
+    prompt: 'I have questions about the fees on my account.',
+    toolName: 'inquire_fees'
+  },
+  {
+    id: 'loan-mortgage',
+    title: 'Loan Services',
+    subtitle: 'Mortgage & loan help',
+    icon: 'House',
+    prompt: 'I need assistance with my loan account.',
+    toolName: 'loan_mortgage_assistance'
+  },
+  {
+    id: 'funds-availability',
+    title: 'Fund Availability',
+    subtitle: 'Deposit issues',
+    icon: 'Clock',
+    prompt: 'When will my deposit be available?',
+    toolName: 'resolve_funds_availability'
+  },
+  {
+    id: 'account-maintenance',
+    title: 'Update Account',
+    subtitle: 'Account changes',
+    icon: 'User',
+    prompt: 'I need to update my account information.',
+    toolName: 'update_account_maintenance'
+  },
+  {
+    id: 'new-products',
+    title: 'New Products',
+    subtitle: 'Banking products',
+    icon: 'Plus',
+    prompt: 'What new banking products do you offer?',
+    toolName: 'explore_new_products'
+  },
+  {
+    id: 'complaint',
+    title: 'File Complaint',
+    subtitle: 'Service complaints',
+    icon: 'ChatCircle',
+    prompt: 'I want to file a complaint about the service.',
+    toolName: 'escalate_complaint'
+  },
+  {
+    id: 'merchant-services',
+    title: 'Merchant Services',
+    subtitle: 'Business payments',
+    icon: 'Briefcase',
+    prompt: 'I need help with merchant payment processing.',
+    toolName: 'merchant_services_support'
+  },
+  {
+    id: 'corporate-platform',
+    title: 'Corporate Banking',
+    subtitle: 'Business platform',
+    icon: 'Buildings',
+    prompt: 'I have an issue with the corporate banking platform.',
+    toolName: 'corporate_platform_support'
   }
 ];
 
